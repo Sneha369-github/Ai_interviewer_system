@@ -1,0 +1,30 @@
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+.container{
+    margin-top:60px;
+}
+
+button{
+    padding:12px 25px;
+    background:#00adb5;
+    border:none;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+}
+
+textarea,input{
+    width:60%;
+    padding:10px;
+    border-radius:8px;
+}
+
+video{
+    width:300px;
+    border-radius:10px;
+}

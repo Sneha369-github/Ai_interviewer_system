@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Interviewer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Virtual Interviewer</h1>
+
+    <h2>{{ question }}</h2>
+
+    <!-- Webcam -->
+    <video id="webcam"
+           autoplay
+           playsinline>
+    </video>
+
+    <br><br>
+
+    <form action="/submit" method="POST">
+
+        <!-- Hidden Question -->
+        <input type="hidden"
+               name="question"
+               value="{{ question }}">
+
+        <!-- Name -->
+        <input type="text"
+               name="name"
+               placeholder="Enter Name"
+               required>
+
+        <br><br>
+
+        <!-- Answer -->
+        <textarea
+            id="answer"
+            name="answer"
+            rows="6"
+            placeholder="Your answer will appear here..."
+            required></textarea>
+
+        <br><br>
+
+        <!-- Speech Button -->
+        <button type="button"
+                onclick="startSpeech()">
+
+            🎤 Start Speaking
+
+        </button>
+
+        <br><br>
+
+        <!-- Submit -->
+        <button type="submit">
+
+            Submit Answer
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+/* =========================
+   WEBCAM
+========================= */
+
+const webcam =
+    document.getElementById("webcam");
+
+navigator.mediaDevices
+.getUserMedia({
+    video:true,
+    audio:true
+})
+
+.then(function(stream){
+
+    webcam.srcObject = stream;
+
+})
+
+.catch(function(error){
+
+    console.log(error);
+
+    alert("Camera access denied");
+
+});
+
+/* =========================
+   SPEECH RECOGNITION
+========================= */
+
+function startSpeech(){
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition){
+
+        alert("Speech Recognition not supported");
+
+        return;
+    }
+
+    const recognition =
+        new SpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.continuous = false;
+
+    recognition.interimResults = false;
+
+    recognition.start();
+
+    recognition.onresult =
+    function(event){
+
+        let text =
+            event.results[0][0].transcript;
+
+        console.log(text);
+
+        document
+            .getElementById("answer")
+            .value = text;
+    };
+
+    recognition.onerror =
+    function(event){
+
+        console.log(event.error);
+
+        alert("Speech error");
+    };
+}
+
+</script>
+
+</body>
+</html>
